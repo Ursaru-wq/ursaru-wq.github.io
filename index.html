@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Mulți Ani, Iubirea Mea!</title>
+    <!-- Import Google Fonts for romantic typography -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Starry Background -->
+    <div class="stars-container" id="stars-container"></div>
+    <div class="twinkling"></div>
+
+    <main class="app-container">
+
+        <!-- Screen 0: Initial Envelope (Just the Envelope) -->
+        <section id="screen-0" class="screen active">
+            <div class="envelope-wrapper" onclick="openIntroModal()">
+                <div class="envelope">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-body">
+                        <div class="wax-seal">❤️</div>
+                    </div>
+                </div>
+                <h2 class="touch-text">Click aici<span class="arrow">⬇️</span></h2>
+                <p class="envelope-text">Atinge scrisoarea pentru o surpriza</p>
+            </div>
+        </section>
+
+        <!-- Initial Intro Modal -->
+        <div id="intro-modal" class="modal-overlay hidden">
+            <div class="modal-content romantic-modal">
+                <!-- Close moves to Screen 1 -->
+                <button class="close-btn" onclick="closeIntroAndGoToMenu()">X</button>
+                <h2 class="script-font gold-text">Scrisoare pentru Cristina</h2>
+                <div class="letter-body">
+                    <p>Draga mea Cristina,</p>
+                    <p>La mulți ani pentru această zi minunată! La 25 de ani, ești mai frumoasă, mai înțeleaptă și mai
+                        uimitoare ca niciodată.</p>
+                    <p>Acest mic colț de internet a fost creat special pentru tine, pentru a-ți arăta cât de mult
+                        însemni pentru mine. Sper să te facă să zâmbești cel puțin la fel de mult cât mă faci tu pe mine
+                        în fiecare zi.</p>
+                    <p>Te iubesc enorm! ❤️</p>
+                </div>
+                <button class="btn gold-btn" style="margin-top: 20px; width: 100%; font-size: 1rem;"
+                    onclick="closeIntroAndGoToMenu()">Continuă ➔</button>
+            </div>
+        </div>
+
+        <!-- Screen 1: The Interactive Dashboard Menu -->
+        <section id="screen-1" class="screen hidden">
+            <!-- 25 Balloon Group (Top Center) -->
+            <div class="interactive-element menu-25" onclick="startMainFlow()">
+                <div class="click-indicator click-25">CLICK AICI <span class="arrow-down">⬇️</span></div>
+                <div class="golden-25 gold-text">25</div>
+                <div class="small-balloons">
+                    <div class="balloon-string s1"></div>
+                    <div class="balloon-string s2"></div>
+                </div>
+            </div>
+
+            <!-- Envelope (Center) - Removed since it's on Screen 0 -->
+
+            <!-- Vinyl (Bottom Left) -->
+            <div class="interactive-element menu-vinyl" onclick="openModal('vinyl-modal')">
+                <div class="click-indicator click-vinyl">CLICK AICI <span class="arrow-right">➡️</span></div>
+                <i class="fa-solid fa-compact-disc dashboard-icon"></i>
+            </div>
+
+            <!-- Letter (Bottom Center) -->
+            <div class="interactive-element menu-letter" onclick="openModal('letter-modal')">
+                <div class="click-indicator click-letter"><span class="arrow-up">⬆️</span> CLICK AICI</div>
+                <i class="fa-solid fa-envelope-open-text dashboard-icon"></i>
+            </div>
+
+            <!-- Camera (Bottom Right) -->
+            <div class="interactive-element menu-camera" onclick="openModal('camera-modal')">
+                <div class="click-indicator click-camera"><span class="arrow-left">⬅️</span> CLICK AICI</div>
+                <i class="fa-solid fa-camera-retro dashboard-icon"></i>
+            </div>
+        </section>
+
+        <!-- Modals for Interactive Menu -->
+        <div id="letter-modal" class="modal-overlay hidden">
+            <div class="modal-content romantic-modal">
+                <button class="close-btn" onclick="closeModal('letter-modal')">X</button>
+                <h2 class="script-font gold-text">Scrisoare pentru Cristina</h2>
+                <div class="letter-body">
+                    <p>Draga mea Cristina,</p>
+                    <p>La mulți ani pentru această zi minunată! La 25 de ani, ești mai frumoasă, mai înțeleaptă și mai
+                        uimitoare ca niciodată.</p>
+                    <p>Acest mic colț de internet a fost creat special pentru tine, pentru a-ți arăta cât de mult
+                        însemni pentru mine. Sper să te facă să zâmbești cel puțin la fel de mult cât mă faci tu pe mine
+                        în fiecare zi.</p>
+                    <p>Te iubesc enorm! ❤️</p>
+                </div>
+                <button class="btn gold-btn" style="margin-top: 20px; width: 100%; font-size: 1rem;"
+                    onclick="closeModal('letter-modal')">Închide Scrisoarea</button>
+            </div>
+        </div>
+
+        <div id="vinyl-modal" class="modal-overlay hidden">
+            <audio id="vinyl-audio" src="Rilès - 1000 REASONS.mp3" loop></audio>
+            <div class="modal-content vinyl-modal-content">
+                <button class="close-btn" onclick="closeModal('vinyl-modal')">X</button>
+                <h2 class="script-font gold-text">Discul Nostru</h2>
+                <div class="vinyl-spin-container">
+                    <div class="spinning-vinyl"></div>
+                    <!-- Added a cover image in the middle of the vinyl -->
+                    <img src="poze/IMG_0121.jpg" id="vinyl-cover" class="vinyl-cover fade-transition" alt="Cover"
+                        onerror="this.src='poze/IMG_9969.jpg'">
+                </div>
+                <p class="song-text">"Piesa noastră care va cânta la infinit..."</p>
+            </div>
+        </div>
+
+        <div id="camera-modal" class="modal-overlay hidden">
+            <div class="modal-content camera-modal-content">
+                <button class="close-btn" onclick="closeModal('camera-modal')">X</button>
+                <h2 class="script-font gold-text">Camera cu Amintiri</h2>
+                <div class="camera-lens">
+                    <img src="poze/IMG_0674.jpg" id="lens-photo" class="lens-photo fade-transition"
+                        onerror="this.src='poze/IMG_8884.jpg'" alt="Memory">
+                </div>
+                <div class="carousel-controls">
+                    <button class="nav-btn" onclick="prevCamera()">⬅️</button>
+                    <button class="nav-btn" onclick="nextCamera()">➡️</button>
+                </div>
+                <p class="song-text">"Un zâmbet surprins în timp..."</p>
+            </div>
+        </div>
+
+        <!-- MAIN FLOW SCREENS (Started by clicking "25") -->
+        <!-- Screen 2: Balloons & Question -->
+        <section id="screen-2" class="screen hidden">
+            <button class="back-to-menu-btn" onclick="goBackToMenu(2)">⬅️ Înapoi la Meniu</button>
+            <div class="balloons-container">
+                <div class="balloon balloon-1"></div>
+                <div class="balloon balloon-2"></div>
+                <div class="balloon balloon-3"></div>
+                <div class="balloon balloon-4"></div>
+            </div>
+
+            <div class="decorative-laurel">
+                <span class="gold-text h2">🌿🌿🌿🌿🌿</span>
+            </div>
+
+            <h1 class="romantic-title gold-text">LA MULTI ANI,<br>CRISTINA!</h1>
+
+            <p class="question-text">Ești pregătită să vezi ce ți-am pregătit?</p>
+
+            <div class="buttons-container">
+                <button class="btn btn-yes gold-btn" onclick="nextScreen(2)">DA!!!</button>
+                <button class="btn btn-no gold-btn" id="btn-no" onmouseover="moveNoButton()">NU...</button>
+            </div>
+        </section>
+
+        <!-- Screen 3: The Bright Future Message -->
+        <section id="screen-3" class="screen hidden">
+            <button class="back-to-menu-btn" onclick="goBackToMenu(3)">⬅️ Înapoi la Meniu</button>
+            <p class="star-message gold-text">
+                Viitorul tău este mai strălucitor decât toate stelele de pe cer, Cristina mea...
+            </p>
+            <div class="featured-photo-wrapper">
+                <img src="poze/IMG_1836.JPEG" onerror="this.src='poze/IMG_9969.jpg'" alt="Noi" class="featured-photo">
+            </div>
+            <button class="btn btn-continue gold-btn" onclick="nextScreen(3)">CONTINUĂ</button>
+        </section>
+
+        <!-- Screen 4: Scrolling Waterfall Text -->
+        <section id="screen-4" class="screen hidden">
+            <button class="back-to-menu-btn" onclick="goBackToMenu(4)">⬅️ Înapoi la Meniu</button>
+            <div class="waterfall-container">
+                <div class="waterfall-text gold-text">LA MULTI ANI, <br>TE IUBESC CRISTINA!</div>
+            </div>
+            <button class="btn btn-continue gold-btn" onclick="nextScreen(4)">CONTINUĂ</button>
+        </section>
+
+        <!-- Screen 5: The Gallery -->
+        <section id="screen-5" class="screen hidden">
+            <button class="back-to-menu-btn" onclick="goBackToMenu(5)">⬅️ Înapoi la Meniu</button>
+            <h2 class="gallery-title script-font">Alte amintiri prețioase cu noi...</h2>
+            <div class="gallery-grid" id="gallery-grid">
+                <!-- Images will be injected here via JS -->
+            </div>
+            <h1 class="final-message gold-text script-font">
+                Te iubesc la infinit! ❤️
+            </h1>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
